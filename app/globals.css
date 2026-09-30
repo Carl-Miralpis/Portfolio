@@ -1,0 +1,17 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg:250 250 248; --card:255 255 255; --fg:22 24 30; --muted:98 104 116; --line:222 224 228; --accent:37 99 235; --on-accent:255 255 255; }
+.dark { --bg:14 16 21; --card:22 25 32; --fg:236 238 242; --muted:150 156 168; --line:40 45 56; --accent:96 150 255; --on-accent:14 16 21; }
+html { scroll-behavior:smooth; }
+body { @apply bg-bg text-fg font-body antialiased; }
+:focus-visible { outline:2px solid rgb(var(--accent)); outline-offset:3px; border-radius:6px; }
+@keyframes scan { 0%,100% { top:8% } 50% { top:92% } }
+.scanline { animation:scan 5s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto } .scanline { animation:none; top:50% } }
+html[data-xray] section[data-src] { outline:1px dashed rgb(var(--accent)); outline-offset:-10px; }
+html[data-xray] section[data-src]::before { content:attr(data-src); position:absolute; top:14px; left:14px; z-index:30; font:12px ui-monospace,monospace; background:rgb(var(--accent)); color:rgb(var(--on-accent)); padding:2px 8px; border-radius:6px; }
+@keyframes drift { 0%,100% { transform:translate3d(0,0,0) rotate(var(--r)); } 50% { transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--r) * -1)); } }
+.drift { animation:drift var(--d) ease-in-out infinite; animation-delay:var(--delay); }
+@media (prefers-reduced-motion:reduce) { .drift { animation:none; } }
+
+/* Anton is single-weight and condensed: use it for headings only, uppercase like the reference site */
+.font-display { font-weight:400; text-transform:uppercase; letter-spacing:0.01em; }
