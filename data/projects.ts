@@ -7,6 +7,36 @@ export type Project = {
 };
 export const projects: Project[] = [
   {
+    slug: "altdock",
+    title: "altdock",
+    tagline: "A local, security-first account manager for Roblox alt accounts on Windows",
+    description:
+      "A Windows desktop tool for managing several Roblox alt accounts. Log in once, launch accounts together, keep them online, and get a Discord alert when one drops. Built with Python's standard library only, with a local web UI and a full command line.",
+    role: "Creator & Developer",
+    highlights: [
+      "Security-first design: session cookies and passwords are encrypted with Windows DPAPI before they reach the database, and are scrubbed from every log.",
+      "A supervisor loop relaunches clients that exit, detects disconnects from Roblox's own logs, and sends keep-alive input so idle clients are not kicked.",
+      "Discord alerts for expired sessions, stopped accounts and internet outages, plus window tiling and global hotkeys.",
+      "Zero runtime dependencies, a locked-down loopback UI server, and a test suite that enforces the security rules. CI runs on Windows and Linux.",
+    ],
+    tech: ["Python", "SQLite", "Windows DPAPI", "JavaScript", "HTML/CSS", "pytest", "GitHub Actions"],
+    screenshots: [
+      { id: "accounts", label: "Accounts", alt: "altdock Accounts screen listing saved accounts with launch settings for place, server and keep-alive",
+        desktop: { file: "altdock-accounts.jpg", w: 1600, h: 833 } },
+      { id: "windows", label: "Windows", alt: "altdock Windows screen with tile, cascade and minimize actions, tile preview and global hotkeys",
+        desktop: { file: "altdock-windows.jpg", w: 1600, h: 833 } },
+      { id: "performance", label: "Performance", alt: "altdock Performance screen with FPS cap, simpler graphics and Roblox build options",
+        desktop: { file: "altdock-performance.jpg", w: 1600, h: 833 } },
+      { id: "discord", label: "Discord alerts", alt: "altdock Discord alerts screen with webhook settings and alert toggles",
+        desktop: { file: "altdock-discord.jpg", w: 1600, h: 833 } },
+      { id: "activity", label: "Activity", alt: "altdock Activity screen showing a filterable log of accounts launching and stopping",
+        desktop: { file: "altdock-activity.jpg", w: 1600, h: 833 } },
+    ],
+    github: "https://github.com/Carl-Miralpis/altdock",
+    featured: true,
+    date: "2026-12", // only used for sorting; not shown
+  },
+  {
     slug: "scantsek",
     title: "ScanTsek",
     tagline: "AI-powered exam grading and analytics dashboard",
